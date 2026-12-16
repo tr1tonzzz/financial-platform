@@ -1,0 +1,95 @@
+/* Hệ giao diện "tiền polymer": nền trắng ánh lạnh như polymer, mực xanh đen, thanh trên
+   màu mệnh giá 500.000 đồng. Phông hệ thống như các nền tảng dữ liệu tài chính: hiển thị
+   tiếng Việt đầy đủ trên macOS/Windows, không phải tải phông. Màu chuỗi biểu đồ lấy theo màu các mệnh giá và tách khỏi màu
+   trạng thái, nên màu xanh của biểu đồ không tự hàm ý số liệu đã duyệt. */
+:root {
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  --text-caption: 11px;
+  --text-small: 12px;
+  --text-body: 13px;
+  --text-label: 14px;
+  --text-section: 16px;
+  --text-subheading: 18px;
+  --text-title: 24px;
+  --text-page: 30px;
+  --text-display: 40px;
+  --ink: #11222c;
+  --muted: #4d5e67;
+  --canvas: #f3f6f6;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f6;
+  --line: #dbe3e6;
+  --border: var(--line);
+  --surface-controls: #f1f5f6;
+  --table-header: #eef3f5;
+  --table-header-ink: var(--ink);
+  --table-stripe: #f9fbfb;
+  --table-hover: #eaf3f6;
+  --selection-surface: #dcedf2;
+  --disabled-ink: #5d6c74;
+  --disabled-surface: #eef2f3;
+  --line-strong: #8a9aa2;
+  /* Màu mệnh giá: 500k làm màu thương hiệu và hành động chính. */
+  --note-500k: #007a9c;
+  --note-500k-deep: #0b5c72;
+  --accent: #00657f;
+  --accent-hover: #0b5c72;
+  --accent-soft: #e3f1f4;
+  --sidebar: var(--surface-soft);
+  --inverse: #ffffff;
+  --inverse-muted: #cfe8ef;
+  --success: #2f6b3a;
+  --success-soft: #e8f3ea;
+  --warning: #8a5a00;
+  --warning-soft: #fff3d6;
+  --warning-line: #edd8a8;
+  --danger: #a33a2b;
+  --danger-soft: #fdecea;
+  --danger-line: #efc6bf;
+  /* Màu ngữ nghĩa của biểu đồ cầu nối dòng tiền và thanh ROE (tăng, giảm, tổng). */
+  --chart-green: #0b5c72;
+  --chart-blue: #007a9c;
+  --chart-amber: #d9622b;
+  --chart-red: #a33a2b;
+  --chart-slate: #6b7b83;
+  /* Màu nhận diện chuỗi theo thứ tự cố định: 500k, 200k, 20k, 100k, 50k. Đã chạy kiểm tra
+     của skill dataviz: CVD ΔE ≥ 14, tương phản ≥ 3:1 với nền trắng. */
+  --series-1: #007a9c;
+  --series-2: #d9622b;
+  --series-3: #3f64c8;
+  --series-4: #6c9a2e;
+  --series-5: #b0477d;
+  /* Vân bảo an (guilloché) vẽ bằng gradient lặp, chỉ dùng cho thanh trên, con dấu đã duyệt
+     và viền ô soi nguồn; không dùng làm nền trang trí cho nội dung. */
+  --guilloche:
+    repeating-radial-gradient(
+      circle at 88% 120%,
+      transparent 0 9px,
+      rgb(255 255 255 / 0.06) 9px 10px
+    ),
+    repeating-radial-gradient(
+      circle at 70% -40%,
+      transparent 0 13px,
+      rgb(255 255 255 / 0.05) 13px 14px
+    );
+  --radius-control: 4px;
+  --radius-panel: 6px;
+  --shadow-panel: 0 1px 1px #0f2f3c0a;
+  --shadow-lift: 0 2px 8px #0f2f3c1a;
+  --focus-ring: #007a9c;
+  --overlay: #0b2a364d;
+  --shadow-dialog: 0 8px 24px #0b2a3629;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--canvas);
+  font-size: var(--text-body);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: #b9e0ea;
+  color: var(--ink);
+}

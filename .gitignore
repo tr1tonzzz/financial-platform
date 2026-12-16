@@ -1,16 +1,42 @@
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
 .env
 venv/
 .venv-paddle/
-.tools/
+
+# Frontend
 node_modules/
-docs/report-docs/
-_plan_render/
-data-sets/
-workspace/history/
-*.egg-info/
-.pytest_cache/
+dist/
+
+# Dữ liệu, môi trường và bản build sinh ra khi chạy
 var/
 build/
-dist/
+.tools/
+.research-tools/
+data-sets/
+
+# Tài liệu, báo cáo và bản xuất: giữ trên máy, không đưa lên repo code
+docs/
+exports/
+diagrams/
+workspace/
+_plan_render/
+make_pptx.py
+AGENTS.md
+DESIGN.md
+PRODUCT.md
+.impeccable/
+.claude/
+
+# Chỉ giữ script dựng môi trường và kiểm hệ thống; script làm tài liệu, nghiên cứu để ngoài repo
+scripts/*
+!scripts/setup_local_runtime.py
+!scripts/setup_local_database.py
+!scripts/check_data_coverage.py
+!scripts/verify_company_workflow.py
+!scripts/render_system_diagrams.py
+
+.DS_Store

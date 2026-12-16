@@ -5,16 +5,22 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "financial-data-pipeline"
 version = "0.1.0"
-description = "Financial report collection, OCR, normalization and PostgreSQL storage"
+description = "SSC financial tables, source-backed analysis and PostgreSQL storage; separate manual PDF OCR pipeline"
 requires-python = ">=3.12"
-dependencies = ["PyMuPDF==1.28.2", "SQLAlchemy==2.1.4", "alembic==1.20.0", "psycopg[binary]==3.3.6", "python-dotenv>=1,<2"]
+dependencies = ["certifi>=2026.2.25", "PyMuPDF==1.28.2", "SQLAlchemy==2.1.4", "alembic==1.20.0", "psycopg[binary]==3.3.6", "python-dotenv>=1,<2"]
+
+[project.optional-dependencies]
+web = ["fastapi==0.143.0", "uvicorn==0.54.0"]
+web-test = ["fastapi==0.143.0", "httpx==0.28.1", "pytest>=9,<10"]
 
 [project.scripts]
-financial-pipeline = "financial_pipeline.pipeline:main"
-financial-pipeline-stage = "financial_pipeline.cli:main"
+financial-pipeline = "backend.pipeline:main"
+financial-pipeline-stage = "backend.cli:main"
+financial-platform-api = "backend.api.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["backend*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

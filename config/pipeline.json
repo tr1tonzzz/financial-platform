@@ -1,9 +1,9 @@
 {
   "base_dir": "..",
   "workspace": "var",
-  "detector_python": ".venv-paddle/Scripts/python.exe",
-  "inference_python": "var/runtime/venv/Scripts/python.exe",
-  "paddle_model_dir": "~/.paddlex/official_models/PP-OCRv5_mobile_det",
+  "detector_python": "var/runtime/paddle/bin/python",
+  "inference_python": "var/runtime/venv/bin/python",
+  "paddle_model_dir": "var/runtime/models/PP-OCRv5_mobile_det",
   "detector_lock": "config/paddle-detector-model.lock.json",
   "vietocr_config": "config/vietocr-inference.yml",
   "vietocr_lock": "config/vietocr-model.lock.json",

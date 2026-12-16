@@ -1,0 +1,783 @@
+/* Các biến thể dùng chung, đứng sau bố cục workspace để mọi màn hình
+   dùng cùng kiểu điều khiển và trạng thái tương tác. */
+.lucide {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui);
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+}
+select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  min-height: 40px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+input:disabled,
+select:disabled,
+textarea:disabled {
+  color: var(--muted);
+  background: var(--surface-soft);
+  cursor: not-allowed;
+}
+.search input {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+.search:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.search input:focus-visible {
+  outline: 0;
+}
+.button,
+.workspace-tabs button,
+.watch-workspace .tabbar button {
+  min-height: 40px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.button {
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.button:hover:not(:disabled) {
+  background: var(--surface-soft);
+  border-color: var(--accent);
+  transform: none;
+}
+.button:active:not(:disabled) {
+  background: var(--accent-soft);
+  transform: translateY(1px);
+}
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--inverse);
+}
+.button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--inverse);
+}
+.button.danger:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  filter: brightness(0.92);
+}
+.text-button {
+  min-height: 36px;
+  font-size: var(--text-small);
+  color: var(--accent);
+}
+.delete-run-button {
+  color: var(--danger);
+}
+.source-button {
+  min-width: 36px;
+  min-height: 36px;
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+.source-button:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.auth-submit {
+  min-height: 48px;
+  justify-content: center;
+}
+
+/* Tab chuyển nội dung dùng cùng kiểu hiển thị trên mọi workspace. */
+.function-tabs,
+.workspace-tabs,
+.watch-workspace .tabbar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
+}
+.function-tabs button,
+.workspace-tabs button,
+.watch-workspace .tabbar button {
+  position: relative;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-body);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.function-tabs button:hover,
+.workspace-tabs button:hover,
+.watch-workspace .tabbar button:hover {
+  color: var(--ink);
+}
+.function-tabs button[aria-selected="true"],
+.workspace-tabs button[aria-pressed="true"],
+.watch-workspace .tabbar button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.function-tabs button[aria-selected="true"]::after {
+  content: none;
+}
+.workspace-tabs {
+  flex-wrap: wrap;
+}
+
+.panel,
+.filters,
+.delete-dialog,
+.review-dialog {
+  border-radius: var(--radius-panel);
+}
+.panel-heading h2,
+.analysis-section h2,
+.analysis-inputs h2 {
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.panel-heading p,
+.support-text,
+.analysis-reason,
+.table-note,
+.table-footer,
+td small {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.7;
+}
+.page-heading h1 {
+  font-size: var(--text-page);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+}
+.page-heading p {
+  font-size: var(--text-small);
+}
+.eyebrow {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+.issuer-library h2 {
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+.issuer-option-top strong {
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.4px;
+}
+.issuer-option {
+  border-radius: 0;
+}
+.issuer-option:hover,
+.issuer-option:focus-visible {
+  background: var(--accent-soft);
+}
+.issuer-name {
+  font-size: var(--text-small);
+}
+.issuer-coverage,
+.count {
+  font-size: var(--text-caption);
+}
+.issuer-coverage {
+  color: var(--muted);
+}
+.stat-label {
+  font-size: var(--text-small);
+}
+.stat p {
+  font-size: var(--text-caption);
+}
+.stat > strong {
+  color: var(--ink);
+  font-size: var(--text-page);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.stat {
+  padding-block: 22px;
+}
+
+.badge {
+  border-radius: var(--radius-control);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: var(--text-caption);
+}
+.badge > span {
+  background: currentColor;
+}
+.badge.approved {
+  color: var(--success);
+  background: var(--success-soft);
+}
+.badge.rejected {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.badge.muted {
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+.notice {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: var(--warning-line);
+}
+.notice p {
+  color: inherit;
+}
+.error {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: var(--danger-line);
+}
+.analysis-approved {
+  color: var(--success);
+  background: var(--success-soft);
+  border-left-color: var(--success);
+}
+.analysis-mode-approved {
+  color: var(--success);
+  background: var(--success-soft);
+}
+.analysis-preview,
+.analysis-mode-preview {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+.ticker-mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-control);
+}
+.analysis-table thead th,
+.financial-table thead th,
+.report-table thead th {
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+.analysis-table td,
+.financial-table td,
+.report-table td {
+  font-size: var(--text-small);
+}
+.financial-chart text {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  fill: var(--muted);
+}
+.financial-chart figcaption {
+  font-size: var(--text-caption);
+}
+.chart-legend {
+  font-size: var(--text-small);
+}
+.auth-intro {
+  color: var(--inverse);
+  background: var(--guilloche), var(--note-500k-deep);
+}
+.auth-intro h2 {
+  font-weight: 600;
+}
+.auth-intro h2 > span,
+.auth-intro p,
+.auth-capabilities span {
+  color: var(--inverse-muted);
+}
+.auth-intro h2 > span {
+  font-style: normal;
+}
+.auth-heading h1 {
+  font-size: var(--text-page);
+}
+@media (max-width: 800px) {
+  .button,
+  .source-button,
+  .text-button {
+    min-height: 44px;
+  }
+  .source-button {
+    min-width: 44px;
+  }
+  .page-heading h1 {
+    font-size: var(--text-title);
+  }
+  .function-tabs,
+  .workspace-tabs,
+  .watch-workspace .tabbar {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .function-tabs button,
+  .workspace-tabs button,
+  .watch-workspace .tabbar button {
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .issuer-option:hover svg {
+    transform: none;
+  }
+}
+
+/* Drawer là lớp thao tác tạm thời, phải phủ cả điều hướng để giữ focus trong chứng từ. */
+.overlay {
+  z-index: 50;
+}
+.evidence-drawer h3 {
+  font-size: var(--text-label);
+}
+.evidence-drawer .eyebrow {
+  text-transform: none;
+}
+.auth-intro h2 > span {
+  font-weight: inherit;
+}
+.auth-capabilities > div {
+  border-top-color: #ffffff26;
+}
+
+@media (max-width: 600px) {
+  .analysis-actions > label {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .analysis-actions > label > select,
+  .analysis-actions > label > input:not([type="checkbox"]):not([type="radio"]) {
+    width: 100%;
+  }
+  .analysis-actions > .button {
+    width: 100%;
+  }
+}
+
+/* Nhịp đọc chung: tách nhãn, nội dung chính và giải thích thành các hàng có khoảng nghỉ. */
+body {
+  line-height: 1.6;
+}
+.content > .panel,
+.research-output > .panel {
+  margin-bottom: 28px;
+}
+.page-heading {
+  gap: 24px;
+}
+.page-heading h1 {
+  margin-bottom: 14px;
+}
+.panel-heading,
+.dataset-heading {
+  gap: 24px;
+}
+.panel-heading p {
+  margin-top: 10px;
+}
+.analysis-section > p,
+.analysis-inputs > p {
+  max-width: 85ch;
+  margin-block: 12px 20px;
+}
+.analysis-section > .support-text {
+  margin-block: 8px 16px;
+}
+.analysis-section > details,
+.analysis-inputs > details {
+  margin-top: 20px;
+}
+.analysis-section details > p {
+  margin-top: 12px;
+}
+.analysis-section summary {
+  line-height: 1.6;
+}
+.analysis-actions {
+  gap: 20px;
+  margin-block: 20px;
+}
+:where(
+    .analysis-actions,
+    .analysis-company-period,
+    .analysis-inputs,
+    .analysis-section,
+    .pipeline-controls
+  )
+  label:has(> select),
+:where(
+    .analysis-actions,
+    .analysis-company-period,
+    .analysis-inputs,
+    .analysis-section,
+    .pipeline-controls
+  )
+  label:has(> input:not([type="checkbox"]):not([type="radio"])) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+:where(
+    .analysis-actions,
+    .analysis-company-period,
+    .analysis-inputs,
+    .analysis-section,
+    .pipeline-controls
+  )
+  label
+  > select,
+:where(
+    .analysis-actions,
+    .analysis-company-period,
+    .analysis-inputs,
+    .analysis-section,
+    .pipeline-controls
+  )
+  label
+  > input {
+  margin-top: 0;
+}
+.filters {
+  gap: 20px;
+  padding: 22px;
+}
+.filters label {
+  line-height: 1.5;
+}
+.filters .select-wrap,
+.filters .search {
+  margin-top: 10px;
+}
+.function-tabs,
+.workspace-tabs,
+.watch-workspace .tabbar {
+  gap: 8px;
+}
+.function-tabs button,
+.workspace-tabs button,
+.watch-workspace .tabbar button {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  line-height: 1.5;
+}
+.analysis-toolbar {
+  padding-block: 16px 0;
+  margin-bottom: 24px;
+}
+.analysis-context {
+  gap: 12px 20px;
+  line-height: 1.7;
+}
+.analysis-toolbar .workspace-tabs {
+  margin-top: 16px;
+}
+.analysis-table td,
+.analysis-table th {
+  line-height: 1.65;
+  padding: 18px 16px;
+}
+.analysis-table tbody th {
+  white-space: normal;
+}
+.analysis-table td .support-text,
+.analysis-table td .analysis-reason {
+  display: block;
+  margin: 8px 0 0;
+}
+.analysis-table td > p + p {
+  margin-top: 8px;
+}
+.analysis-table td small {
+  margin-top: 8px;
+}
+.analysis-table-scroll {
+  margin-block: 20px;
+}
+.statement-search {
+  padding-block: 20px;
+}
+.table-note {
+  padding-block: 16px;
+}
+.data-table-scroll {
+  margin-top: 12px;
+}
+.evidence-drawer h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+.evidence-drawer dd {
+  line-height: 1.75;
+}
+.evidence-drawer dl {
+  row-gap: 16px;
+}
+
+/* Bộ báo cáo đã chọn có vùng nhận diện và vùng thao tác riêng. */
+.dataset-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 24px;
+}
+.dataset-heading .company-cell {
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+.dataset-heading .company-cell > div {
+  min-width: 0;
+}
+.dataset-heading h2 {
+  line-height: 1.6;
+}
+.dataset-heading h2 .light {
+  white-space: nowrap;
+}
+.dataset-heading .company-cell p {
+  margin-top: 8px;
+  line-height: 1.7;
+}
+.dataset-heading .company-cell .badge {
+  margin-top: 12px;
+  white-space: normal;
+}
+.dataset-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Chọn dữ liệu / chế độ sử dụng / bảng cần đọc: ba nhóm độc lập để tránh dồn chữ. */
+.data-workspace #data-selection {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(150px, 0.7fr) minmax(
+      240px,
+      1.8fr
+    );
+  gap: 20px 24px;
+}
+.data-workspace .data-filter-actions {
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  gap: 24px;
+}
+.data-workspace .data-toolbar {
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.data-context {
+  gap: 16px 24px;
+  align-items: baseline;
+  line-height: 1.7;
+}
+.data-context-identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.data-context-identity strong {
+  color: var(--accent);
+  font-size: var(--text-label);
+}
+.data-context-identity > span {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.data-toolbar .value-mode {
+  gap: 12px;
+  margin: 20px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.value-mode button {
+  min-height: 42px;
+  line-height: 1.5;
+}
+.data-toolbar .value-mode > span {
+  flex-basis: auto;
+  margin: 0 12px 0 0;
+  font-size: var(--text-caption);
+}
+.data-toolbar .data-table-tabs {
+  margin: 0;
+  padding: 0 0 8px;
+  gap: 8px;
+  overflow-x: auto;
+  border: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.data-toolbar .data-table-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1 0 156px;
+  min-height: 68px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  text-align: left;
+  white-space: normal;
+}
+.data-toolbar .data-table-tabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.data-table-tabs button > span {
+  display: block;
+  line-height: 1.6;
+}
+.data-table-tabs button > small {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--text-caption);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.dataset-checks {
+  margin: 0 0 28px;
+}
+.dataset-checks > summary {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface-soft);
+  line-height: 1.7;
+}
+.dataset-checks > summary > span {
+  font-weight: 600;
+}
+.dataset-checks > summary > small {
+  display: block;
+  padding-left: 14px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.7;
+}
+@media (max-width: 1150px) {
+  .dataset-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dataset-actions {
+    justify-content: flex-start;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .data-workspace #data-selection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .data-workspace #data-selection > label:last-of-type {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 800px) {
+  .filters,
+  .dataset-heading,
+  .data-workspace .data-toolbar {
+    padding: 20px;
+  }
+  .data-workspace .data-toolbar {
+    position: static;
+  }
+  .data-toolbar .data-table-tabs button {
+    flex-basis: 160px;
+  }
+  .data-context > a {
+    margin-left: 0;
+  }
+  .data-toolbar .value-mode {
+    gap: 12px;
+  }
+  .data-toolbar .value-mode button {
+    min-height: 44px;
+  }
+  .analysis-context {
+    gap: 12px 16px;
+  }
+}
+@media (max-width: 600px) {
+  .data-workspace #data-selection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .data-workspace .data-filter-actions {
+    justify-content: flex-start;
+  }
+  .dataset-heading .company-cell {
+    flex-wrap: wrap;
+  }
+  .dataset-heading .company-cell > div {
+    flex: 1 1 220px;
+  }
+  .dataset-actions > .button {
+    flex: 1 1 100%;
+  }
+  .data-toolbar .value-mode > span {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .data-toolbar .value-mode button {
+    flex: 1 1 100%;
+    text-align: left;
+  }
+  .panel-heading {
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .analysis-context a {
+    flex-basis: 100%;
+  }
+}
