@@ -1,27 +1,117 @@
 {
   "schema_version": 1,
+  "ssc": {
+    "financial_input": "ssc",
+    "catalog_url": "https://congbothongtin.ssc.gov.vn/faces/NewsSearch",
+    "default_monetary_unit": "VND",
+    "hosts": [
+      "congbothongtin.ssc.gov.vn"
+    ],
+    "max_pages": 60,
+    "dividend_disclosure_sections": [
+      "Định kỳ khác",
+      "Bất thường 24h-khác"
+    ],
+    "download_attachment": true,
+    "max_attachment_bytes": 52428800,
+    "watch_sections": [
+      null,
+      "Định kỳ khác",
+      "Bất thường 24h-khác"
+    ]
+  },
   "sources": {
     "VNM": {
-      "legal_name": "Công ty Cổ phần Sữa Việt Nam",
-      "catalog_url": "https://www.vinamilk.com.vn/investor/reports/financial",
-      "adapter": "vinamilk",
-      "catalog_hosts": ["www.vinamilk.com.vn"],
-      "download_hosts": ["d8um25gjecm9v.cloudfront.net"],
-      "max_pages": 60
+      "legal_name": "Công ty Cổ phần Sữa Việt Nam"
     },
     "HPG": {
-      "legal_name": "Công ty Cổ phần Tập đoàn Hòa Phát",
-      "catalog_url": "https://www.hoaphat.com.vn/quan-he-co-dong/bao-cao-tai-chinh",
-      "adapter": "html",
-      "entry": {"tag": "div", "class": "item"},
-      "pagination": {
-        "mode": "numbered",
-        "parameter": "page",
-        "container": {"class": "pagination"}
-      },
-      "catalog_hosts": ["www.hoaphat.com.vn"],
-      "download_hosts": ["file.hoaphat.com.vn"],
-      "max_pages": 60
+      "legal_name": "Công ty Cổ phần Tập đoàn Hòa Phát"
+    },
+    "NKG": {
+      "legal_name": "Công ty Cổ phần Thép Nam Kim"
+    },
+    "TLH": {
+      "legal_name": "Công ty Cổ phần Tập đoàn Thép Tiến Lên"
+    },
+    "MCM": {
+      "legal_name": "Công ty Cổ phần Giống bò sữa Mộc Châu"
+    },
+    "IDP": {
+      "legal_name": "Công ty Cổ phần Sữa Quốc tế Lof"
+    },
+    "FPT": {
+      "legal_name": "Công ty Cổ phần FPT"
+    },
+    "ELC": {
+      "legal_name": "Công ty Cổ phần Công nghệ - Viễn thông ELCOM"
+    },
+    "FOX": {
+      "legal_name": "Công ty Cổ phần Viễn thông FPT"
+    },
+    "VCB": {
+      "legal_name": "Ngân hàng Thương mại Cổ phần Ngoại thương Việt Nam",
+      "statement_template": "bank"
+    },
+    "SSI": {
+      "legal_name": "Công ty Cổ phần Chứng khoán SSI",
+      "statement_template": "securities"
+    },
+    "BVH": {
+      "legal_name": "Tập đoàn Bảo Việt",
+      "statement_template": "insurance"
     }
+  },
+  "comparison_groups": [
+    {
+      "id": "steel",
+      "label": "Thép",
+      "tickers": [
+        "HPG",
+        "NKG",
+        "TLH"
+      ],
+      "note": "Nhóm tham khảo theo hoạt động kinh doanh; sản xuất tích hợp, tôn mạ và thương mại thép có cơ cấu khác nhau. Trung vị chỉ mô tả các doanh nghiệp người dùng chọn."
+    },
+    {
+      "id": "dairy",
+      "label": "Sữa",
+      "tickers": [
+        "VNM",
+        "MCM",
+        "IDP"
+      ],
+      "note": "Chỉ so sánh khi có cùng kỳ và phạm vi báo cáo. Cần lưu ý quan hệ sở hữu giữa các doanh nghiệp; đây không phải mẫu độc lập đại diện toàn ngành."
+    },
+    {
+      "id": "technology",
+      "label": "Công nghệ và viễn thông",
+      "tickers": [
+        "FPT",
+        "ELC",
+        "FOX"
+      ],
+      "note": "Hoạt động phần mềm, hạ tầng và viễn thông khác nhau; cần lưu ý quan hệ sở hữu khi chọn mẫu. Trung vị nhóm tự chọn không phải chuẩn ngành."
+    }
+  ],
+  "vsdc": {
+    "base_url": "https://vsdc.vn",
+    "search_path": "/vi/search",
+    "issuer_news_path": "/isuisser-tcdk/search",
+    "rights_news_path": "/isuisser-thq/search",
+    "hosts": [
+      "vsdc.vn"
+    ],
+    "max_pages": 60
+  },
+  "rdp": {
+    "base_url": "https://rdp.ssc.gov.vn",
+    "catalog_url": "https://rdp.ssc.gov.vn/public/cbtt/ctdc/ctdc-tracuutincongbo",
+    "hosts": [
+      "rdp.ssc.gov.vn"
+    ],
+    "max_pages": 100,
+    "max_table_pages": 30,
+    "max_response_bytes": 8000000,
+    "max_attachment_bytes": 52428800
   }
 }
